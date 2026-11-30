@@ -31,7 +31,7 @@
   const publishableKey = "sb_publishable_l9HVEjgaj4f_h-KNC-YLZQ_bKI9ybLH";
   const pendingKey = "open-brain-consent-pending";
   const consentUrl = new URL("./", pageUrl);
-  const uuidPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+  const authorizationIdPattern = /^[a-z2-7]{32}$/;
   const elements = Object.fromEntries([
     "sign-in", "email-form", "email", "send-link", "consent",
     "requesting-client", "redirect-uri", "scopes", "no-scopes", "approve", "deny", "status",
@@ -46,7 +46,7 @@
     const stored = localStorage.getItem(pendingKey);
     localStorage.removeItem(pendingKey);
     const pending = stored ? JSON.parse(stored) : null;
-    return pending && pending.expiresAt > Date.now() && uuidPattern.test(pending.id)
+    return pending && pending.expiresAt > Date.now() && typeof pending.id === "string" && authorizationIdPattern.test(pending.id)
       ? pending.id
       : null;
   }
@@ -148,7 +148,7 @@
 
   async function start() {
     const requestedId = pageUrl.searchParams.get("authorization_id");
-    if (requestedId !== null && !uuidPattern.test(requestedId)) {
+    if (requestedId !== null && !authorizationIdPattern.test(requestedId)) {
       showStatus("This consent link is invalid. Start again in ChatGPT.", true);
       return;
     }
