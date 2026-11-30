@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; connect-src https://nbakttrddaaoyxdotsnh.supabase.co; base-uri 'none'; form-action 'none'">
+  <title>Open Brain consent</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #192924;
+      background: #eef3f0;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; padding: 12vh 1rem 2rem; }
+    main {
+      max-width: 29rem;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 6vw, 2.5rem);
+      border: 1px solid #ccd8d2;
+      border-radius: 0.875rem;
+      background: #fff;
+    }
+    h1 { margin: 0; font-size: 1.875rem; line-height: 1.2; }
+    h2 { margin: 1.5rem 0 0.5rem; font-size: 1.125rem; }
+    p { margin: 0.75rem 0; }
+    label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
+    input, button { font: inherit; border-radius: 0.5rem; }
+    input {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #6a8176;
+      color: inherit;
+      background: #fff;
+    }
+    button {
+      padding: 0.55rem 1rem;
+      border: 1px solid #1b583f;
+      color: #fff;
+      background: #1b583f;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary { color: #1b583f; background: #fff; }
+    button:disabled { cursor: default; opacity: 0.65; }
+    :focus-visible { outline: 3px solid #216a90; outline-offset: 3px; }
+    ul { margin-top: 0.25rem; padding-left: 1.25rem; }
+    #redirect-uri { overflow-wrap: anywhere; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+    #status { margin-bottom: 0; }
+    #status[data-error="true"] { color: #a22d29; }
+    #status:empty { display: none; }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"
+    integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ"
+    crossorigin="anonymous"></script>
+  <script defer src="./consent.js"></script>
+</head>
+<body>
+  <main aria-labelledby="page-title">
+    <h1 id="page-title">Open Brain</h1>
+
+    <section id="sign-in" aria-labelledby="sign-in-title" hidden>
+      <h2 id="sign-in-title">Sign in</h2>
+      <p>Enter your email to receive a sign-in link.</p>
+      <form id="email-form">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" required>
+        <div class="actions">
+          <button id="send-link" type="submit">Send sign-in link</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="consent" aria-labelledby="consent-title" hidden>
+      <h2 id="consent-title">Review access</h2>
+      <p><strong id="requesting-client"></strong> is requesting access to Open Brain.</p>
+      <p>Redirect URI <code id="redirect-uri"></code></p>
+      <p>Requested scopes</p>
+      <ul id="scopes"></ul>
+      <p id="no-scopes" hidden>No scopes listed.</p>
+      <div class="actions">
+        <button id="approve" type="button">Approve</button>
+        <button id="deny" type="button" class="secondary">Deny</button>
+      </div>
+    </section>
+
+    <p id="status" role="status" aria-live="polite">Loading…</p>
+    <noscript><p>Enable JavaScript to sign in and review access.</p></noscript>
+  </main>
+</body>
+</html>
